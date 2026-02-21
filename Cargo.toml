@@ -10,10 +10,11 @@ Forked from https://github.com/TooManyBees/engiffen
 homepage = "https://github.com/gomander/engiffen"
 repository = "https://github.com/gomander/engiffen"
 readme = "README.md"
-documentation = "https://docs.rs/engiffen"
+documentation = "https://docs.rs/gomander-engiffen"
 keywords = ["gif", "stream", "image", "cli"]
 categories = ["multimedia", "command-line-utilities"]
 license = "MIT"
+edition = "2024"
 
 exclude = [
   "tests/*"
@@ -27,12 +28,12 @@ globbing = ["glob"]
 [dependencies]
 lab = "~0.11"
 image = "~0.25"
-gif = "~0.13"
+gif = "~0.14"
 color_quant = "^1"
 getopts = "~0.2"
 rayon = "^1"
-rand = "~0.9"
-rand_distr = "~0.5"
+rand = "~0.10"
+rand_distr = "~0.6"
 fnv = "^1"
 glob = { version = "~0.3", optional = true }
 

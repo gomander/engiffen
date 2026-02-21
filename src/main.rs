@@ -16,7 +16,7 @@ use std::{env, fmt, process};
 #[cfg(feature = "globbing")]
 use self::glob::glob;
 
-use rand::{rng, Rng};
+use rand::{RngExt, rng};
 use rand_distr::{Distribution, Exp1, Uniform};
 
 mod parse_args;
