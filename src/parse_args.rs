@@ -3,7 +3,6 @@ extern crate getopts;
 extern crate glob;
 
 use getopts::Options;
-use std;
 use std::path::{Path, PathBuf};
 use std::str::FromStr;
 use std::{error, fmt};
@@ -222,7 +221,7 @@ fn path_and_filename(input: &str) -> Result<(PathBuf, PathBuf), ArgsError> {
 #[cfg(test)]
 #[allow(unused_must_use)]
 mod tests {
-    use super::{parse_args, Args, ArgsError, Quantizer, SourceImages};
+    use super::{Args, ArgsError, Quantizer, SourceImages, parse_args};
     use std::path::PathBuf;
     use std::str::FromStr;
 

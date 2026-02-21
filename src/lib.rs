@@ -148,7 +148,9 @@ pub struct Gif {
 
 impl fmt::Debug for Gif {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Gif {{ palette: Vec<u8 x {:?}>, transparency: {:?}, width: {:?}, height: {:?}, images: Vec<Vec<u8> x {:?}>, delay: {:?}, loops: {:?} }}",
+        write!(
+            f,
+            "Gif {{ palette: Vec<u8 x {:?}>, transparency: {:?}, width: {:?}, height: {:?}, images: Vec<Vec<u8> x {:?}>, delay: {:?}, loops: {:?} }}",
             self.palette.len(),
             self.transparency,
             self.width,
@@ -333,7 +335,9 @@ fn neuquant_palettize(
         .map(|img| {
             let mut temp: Vec<_> = Vec::with_capacity(image_len);
             for (n, px) in img.pixels.iter().enumerate() {
-                if sample_rate > 1 && n % sample_rate != 0 || (n / width) % sample_rate != 0 {
+                if sample_rate > 1 && n % sample_rate != 0
+                    || !(n / width).is_multiple_of(sample_rate)
+                {
                     continue;
                 }
                 if px[3] == 0 {
@@ -483,8 +487,8 @@ fn naive_palettize(imgs: &[Image]) -> (Vec<u8>, Vec<Vec<u8>>, Option<u8>) {
 #[cfg(test)]
 #[allow(unused_must_use)]
 mod tests {
-    use super::{engiffen, load_image, Error, Quantizer};
-    use std::fs::{read_dir, File};
+    use super::{Error, Quantizer, engiffen, load_image};
+    use std::fs::{File, read_dir};
 
     #[test]
     fn test_error_on_size_mismatch() {

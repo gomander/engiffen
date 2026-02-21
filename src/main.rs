@@ -6,8 +6,8 @@ extern crate image;
 extern crate rand;
 extern crate rand_distr;
 
-use parse_args::{parse_args, Args, Modifier, SourceImages};
-use std::fs::{read_dir, File};
+use parse_args::{Args, Modifier, SourceImages, parse_args};
+use std::fs::{File, read_dir};
 use std::io::{self, BufWriter};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
